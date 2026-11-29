@@ -1,0 +1,160 @@
+
+# ============================================================
+# UNIVERSIDAD NACIONAL ABIERTA Y A DISTANCIA - UNAD
+# Curso: Fundamentos de Programacion
+# Codigo: 213022
+# Fase 5 - Evaluacion Final POA
+# Ejercicio 2: Sistema de promociones para un restaurante
+#
+# Descripcion:
+# Programa que aplica un descuento del 15% a los productos
+# que pertenecen a una categoria objetivo y cuyo precio
+# base supera un umbral establecido.
+# ============================================================
+
+
+# 1. CONSTANTES DEL PROGRAMA
+
+DESCUENTO = 0.15
+CATEGORIA_OBJETIVO = "Comidas"
+UMBRAL_PRECIO = 25000
+
+
+# 2. MATRIZ DE PRODUCTOS
+# Estructura: [Nombre del producto, Categoria, Precio base]
+
+menu = [
+    ["Hamburguesa Especial", "Comidas", 32000],
+    ["Pizza Personal", "Comidas", 28000],
+    ["Perro Caliente", "Comidas", 18000],
+    ["Limonada Natural", "Bebidas", 12000],
+    ["Jugo de Naranja", "Bebidas", 15000],
+    ["Ensalada de Frutas", "Postres", 22000],
+    ["Parrillada Mixta", "Comidas", 45000],
+    ["Brownie con Helado", "Postres", 30000]
+]
+
+
+# 3. FUNCION PARA CALCULAR EL PRECIO FINAL
+
+def calcular_precio_final(producto):
+    """
+    Calcula el precio final de un producto.
+
+    Aplica un descuento del 15% cuando el producto:
+    - Pertenece a la categoria objetivo.
+    - Tiene un precio base mayor al umbral establecido.
+
+    Si no cumple ambas condiciones, conserva su precio base.
+    """
+
+    nombre = producto[0]
+    categoria = producto[1]
+    precio_base = producto[2]
+
+    if categoria == CATEGORIA_OBJETIVO and precio_base > UMBRAL_PRECIO:
+
+        descuento_aplicado = precio_base * DESCUENTO
+        precio_final = precio_base - descuento_aplicado
+        promocion = "Descuento del 15%"
+
+    else:
+
+        descuento_aplicado = 0
+        precio_final = precio_base
+        promocion = "Sin descuento"
+
+    return nombre, precio_base, descuento_aplicado, precio_final, promocion
+
+
+# 4. FUNCION PARA FORMATEAR LOS PRECIOS
+
+def formato_pesos(valor):
+    return "$" + format(valor, ",.0f").replace(",", ".")
+
+
+# 5. FUNCION PARA MOSTRAR EL INFORME DE PROMOCIONES
+
+def mostrar_informe():
+
+    print("\n" + "=" * 85)
+    print("             SISTEMA DE PROMOCIONES DEL RESTAURANTE")
+    print("=" * 85)
+
+    print("\nConfiguracion de la promocion:")
+    print("Categoria objetivo:", CATEGORIA_OBJETIVO)
+    print("Umbral de precio:", formato_pesos(UMBRAL_PRECIO))
+    print("Descuento establecido:", str(int(DESCUENTO * 100)) + "%")
+
+    print("\n" + "-" * 85)
+    print("{:<25} {:>15} {:>15} {:>15}".format(
+        "PRODUCTO", "PRECIO BASE", "DESCUENTO", "PRECIO FINAL"
+    ))
+    print("-" * 85)
+
+    total_productos = 0
+    productos_promocion = 0
+    productos_sin_promocion = 0
+    ahorro_total = 0
+
+    # Recorrer la matriz de productos
+
+    for producto in menu:
+
+        resultado = calcular_precio_final(producto)
+
+        nombre = resultado[0]
+        precio_base = resultado[1]
+        descuento = resultado[2]
+        precio_final = resultado[3]
+        promocion = resultado[4]
+
+        print("{:<25} {:>15} {:>15} {:>15}".format(
+            nombre,
+            formato_pesos(precio_base),
+            formato_pesos(descuento),
+            formato_pesos(precio_final)
+        ))
+
+        # Contabilizar los resultados
+
+        total_productos += 1
+
+        if descuento > 0:
+            productos_promocion += 1
+            ahorro_total += descuento
+        else:
+            productos_sin_promocion += 1
+
+        print("  Promocion:", promocion)
+
+    # 6. RESUMEN GENERAL
+
+    print("\n" + "=" * 85)
+    print("                    RESUMEN DE RESULTADOS")
+    print("=" * 85)
+
+    print("Total de productos registrados:", total_productos)
+    print("Productos con descuento:", productos_promocion)
+    print("Productos sin descuento:", productos_sin_promocion)
+    print("Ahorro total ofrecido a los clientes:", formato_pesos(ahorro_total))
+
+    print("\n" + "=" * 85)
+    print("        PROCESO DE PROMOCIONES FINALIZADO CORRECTAMENTE")
+    print("=" * 85)
+
+
+# 7. PROGRAMA PRINCIPAL
+
+def programa_principal():
+
+    print("\nBIENVENIDO AL SISTEMA DE GESTION DEL MENU")
+    print("Restaurante - Control de promociones")
+
+    mostrar_informe()
+
+
+# Ejecutar el programa
+
+if __name__ == "__main__":
+    programa_principal()
